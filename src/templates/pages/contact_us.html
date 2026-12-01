@@ -1,0 +1,393 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if title %}{{ title }}{% endif %}
+{% endblock title %}
+
+{% block content %}
+
+    <!-- START MINI HEADER SECTION -->
+    <header class="page-header" style="background-image: url('{{ url_for('static', path='images/image-1.webp') }}')">
+      <div class="mx-auto max-w-4xl text-center">
+        <p class="text-xs font-bold uppercase tracking-[0.3em] text-white/70">Get in touch</p>
+        <h1 class="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">Contact Us</h1>
+      </div>
+    </header>
+    <!-- END MINI HEADER SECTION -->
+
+    <!-- BEGIN CONTACT FORM SECTION -->
+    <section id="contact-form" class="bg-white py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-5 lg:gap-16">
+
+          <!-- contact details -->
+          <div class="lg:col-span-2">
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
+              We'd love to hear from you
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-stone-600">
+              Have questions about our programs, volunteering, or how you can
+              make an impact? Reach out to us using the form or visit us at our
+              location below.
+            </p>
+
+            <div class="mt-8 space-y-4">
+              <div class="flex gap-4 p-5">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-lg text-brand-600">
+                  <i class="bi bi-geo-alt-fill"></i>
+                </div>
+                <div>
+                  <h3 class="text-base font-semibold text-stone-900">Physical Location</h3>
+                  <p class="mt-1 text-sm leading-relaxed text-stone-600">{{ location }}</p>
+                </div>
+              </div>
+
+              <div class="flex gap-4 p-5">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-lg text-brand-600">
+                  <i class="bi bi-envelope-fill"></i>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-base font-semibold text-stone-900">Email Us</h3>
+                  <p class="mt-1 break-all text-sm leading-relaxed text-stone-600">
+                    <a class="transition hover:text-brand-600" href="mailto:{{ email }}">{{ email }}</a>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-4 p-5">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-lg text-brand-600">
+                  <i class="bi bi-telephone-fill"></i>
+                </div>
+                <div>
+                  <h3 class="text-base font-semibold text-stone-900">Call Us</h3>
+                  <p class="mt-1 text-sm leading-relaxed text-stone-600">
+                    <a class="transition hover:text-brand-600" href="tel:{{ phone_number }}">{{ phone_number }}</a>
+                    <span class="mx-1 text-stone-900">·</span>
+                    <a class="transition hover:text-brand-600" href="tel:{{ alt_phone_number }}">{{ alt_phone_number }}</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- form -->
+          <div class="lg:col-span-3">
+            <div class="rounded-3xl border border-stone-100 bg-white p-6 shadow-soft sm:p-8">
+              <h2 class="text-4xl font-medium text-stone-900">Send us a message</h2>
+
+              <form id="contactUsForm" class="mt-6">
+                <div class="grid gap-5">
+
+                  <div>
+                    <label for="username" class="text-sm font-semibold text-stone-800">
+                      Name <span class="text-brand-600">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      class="mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm text-stone-900 shadow-sm outline-none transition placeholder:text-stone-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
+                      id="username"
+                      name="username"
+                      placeholder="John Doe"
+                      required
+                    >
+                  </div>
+
+                  <div>
+                    <label for="from_email" class="text-sm font-semibold text-stone-800">
+                      Email <span class="text-brand-600">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      class="mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm text-stone-900 shadow-sm outline-none transition placeholder:text-stone-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
+                      id="from_email"
+                      name="from_email"
+                      placeholder="john.doe@example.com"
+                      required
+                    >
+                  </div>
+
+                  <div>
+                    <label for="phone_number" class="text-sm font-semibold text-stone-800">
+                      Phone Number <span class="font-normal text-stone-400">(Optional)</span>
+                    </label>
+                    <input
+                      type="tel"
+                      class="mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm text-stone-900 shadow-sm outline-none transition placeholder:text-stone-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
+                      id="phone_number"
+                      name="phone_number"
+                      placeholder="(+254) 712 345 678"
+                    >
+                  </div>
+
+                  <div>
+                    <label for="message" class="text-sm font-semibold text-stone-800">
+                      Message <span class="text-brand-600">*</span>
+                    </label>
+                    <textarea
+                      class="mt-2 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm text-stone-900 shadow-sm outline-none transition placeholder:text-stone-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
+                      id="message"
+                      name="message"
+                      rows="5"
+                      placeholder="How can we help you?"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="w-full rounded-full bg-brand-600 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-brand-600/20 transition hover:-translate-y-0.5 hover:bg-brand-700"
+                  >
+                    Send Message
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END CONTACT FORM SECTION -->
+
+    <!-- BEGIN GOOGLE MAPS SECTION -->
+    <section class="bg-stone-50 py-14 md:py-20" aria-label="Contact information">
+        <div class="mx-auto w-full max-w-7xl px-4">
+
+            <!-- Contact information cards -->
+            <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+
+                <!-- Location -->
+                <article class="group flex h-full flex-col items-center rounded-2xl border border-stone-100 bg-white p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-sky-200 hover:shadow-lg">
+                    <div class="flex h-16 w-16 items-center justify-center rounded-full bg-sky-50 text-sky-600 transition-transform duration-300 ease-out group-hover:scale-110">
+                        <i class="bi bi-geo-alt-fill text-3xl" aria-hidden="true"></i>
+                    </div>
+
+                    <h2 class="mt-5 text-xl font-semibold text-stone-900">
+                        Visit the home
+                    </h2>
+
+                    <p class="mt-3 flex-1 text-sm leading-relaxed text-stone-600">
+                        {{ location }}
+                    </p>
+
+                    <a
+                        href="{{ maps_location }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-sky-600 transition-all duration-300 hover:gap-3"
+                    >
+                        Get directions
+                        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                </article>
+
+                <!-- Phone -->
+                <article class="group flex h-full flex-col items-center rounded-2xl border border-stone-100 bg-white p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lg">
+                    <div class="flex h-16 w-16 items-center justify-center rounded-full bg-brand-50 text-brand-600 transition-transform duration-300 ease-out group-hover:scale-110">
+                        <i class="bi bi-telephone-fill text-3xl" aria-hidden="true"></i>
+                    </div>
+
+                    <h2 class="mt-5 text-xl font-semibold text-stone-900">
+                        Call us
+                    </h2>
+
+                    <div class="mt-3 flex-1 space-y-1 text-sm leading-relaxed text-stone-600">
+                        <a
+                            href="tel:+254718961956"
+                            class="block transition-colors hover:text-brand-600"
+                            aria-label="Call 0718961956"
+                        >
+                            {{ phone_number }}
+                        </a>
+
+                        <a
+                            href="tel:+254705422059"
+                            class="block transition-colors hover:text-brand-600"
+                            aria-label="Call 0705422059"
+                        >
+                            {{ alt_phone_number }}
+                        </a>
+                    </div>
+
+                    <a
+                        href="tel:+254718961956"
+                        class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 transition-all duration-300 hover:gap-3"
+                    >
+                        Talk to our team
+                        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                </article>
+
+                <!-- Email -->
+                <article class="group flex h-full flex-col items-center rounded-2xl border border-stone-100 bg-white p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-leaf-200 hover:shadow-lg">
+                    <div class="flex h-16 w-16 items-center justify-center rounded-full bg-leaf-100 text-leaf-600 transition-transform duration-300 ease-out group-hover:scale-110">
+                        <i class="bi bi-envelope-fill text-3xl" aria-hidden="true"></i>
+                    </div>
+
+                    <h2 class="mt-5 text-xl font-semibold text-stone-900">
+                        Email us
+                    </h2>
+
+                    <p class="mt-3 flex-1 break-words text-sm leading-relaxed text-stone-600">
+                        {{ email }}
+                    </p>
+
+                    <a
+                        href="mailto:{{ email }}"
+                        class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-leaf-600 transition-all duration-300 hover:gap-3"
+                    >
+                        Send us an email
+                        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                </article>
+
+                <!-- Visiting -->
+                <article class="group flex h-full flex-col items-center rounded-2xl border border-stone-100 bg-white p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-amber-200 hover:shadow-lg">
+                    <div class="flex h-16 w-16 items-center justify-center rounded-full bg-amber-100 text-amber-600 transition-transform duration-300 ease-out group-hover:scale-110">
+                        <i class="bi bi-clock-fill text-3xl" aria-hidden="true"></i>
+                    </div>
+
+                    <h2 class="mt-5 text-xl font-semibold text-stone-900">
+                        Opening hours
+                    </h2>
+
+                    <div class="mt-3 flex-1 space-y-1 text-sm leading-relaxed text-stone-600">
+                        <p class="m-0">Mon – Sat &middot; 7:00am – 7:00pm</p>
+                        <p class="m-0">Sunday &middot; 9:00am – 5:00pm</p>
+                    </div>
+
+                    <a
+                        href="tel:+254718961956"
+                        class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-amber-600 transition-all duration-300 hover:gap-3"
+                    >
+                        Plan your visit
+                        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                </article>
+
+            </div>
+
+            <!-- OpenStreetMap -->
+
+            <!-- BEGIN GOOGLE MAPS SECTION -->
+            <section class="py-5 relative mt-7">
+                <div class="container text-center">
+                    <h2 class="display-6 fw-bold text-dark mb-4">Find Us on the Map</h2>
+
+                    <!-- iframe -->
+                    <div class="map-container overflow-hidden rounded-2xl border-[6px] border-white shadow-xl">
+                        <iframe
+                            id="googleMapIframe"
+                            data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.6464083899236!2d36.7226401749777!3d-1.3887343985981395!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f052b8258c8d3%3A0x1a06c7c177614fc7!2sSCOM%20Disabled%20Children&#39;s%20home%20Centre%20Rongai!5e0!3m2!1sen!2ske!4v1784633078672!5m2!1sen!2ske"
+                            width="100%"
+                            height="500"
+                            style="border: 0"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                        >
+                        </iframe>
+                    </div>
+                </div>
+            </section>
+            <!-- END GOOGLE MAPS SECTION -->
+
+            <!-- Get Involved CTA -->
+            <div
+                class="mt-7 grid grid-cols-1 items-center gap-6 rounded-2xl border border-stone-200 bg-white/80 p-6 sm:p-8 md:grid-cols-[0.9fr_1.1fr] md:gap-10"
+                data-reveal
+            >
+                <div>
+                    <h1 class="max-w-sm text-4xl font-bold leading-tight text-stone-900 sm:text-3xl">
+                        Be part of something meaningful.
+                    </h1>
+                </div>
+
+                <div>
+                    <p class="text-sm leading-relaxed text-stone-600 sm:text-base">
+                        Planning a visit or interested in supporting the home?
+                        We'd love to hear from you. Reach out to our team and
+                        let's start a conversation.
+                    </p>
+
+                    <a
+                        href="mailto:{{ email }}"
+                        class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-rose-700 bg-rose-700 px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-rose-800 hover:bg-rose-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-700 sm:w-auto"
+                    >
+                        Get in touch
+                        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- END GOOGLE MAPS SECTION -->
+
+{% endblock content %}
+
+{% block scripts %}
+
+    <script type="module">
+        import { showToast, getErrorMessage } from "/static/js/toast_utils.js";
+
+        const contactUsForm = document.getElementById("contactUsForm");
+
+        contactUsForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const toast = document.getElementById("toastNotification");
+            const toastMessage = document.getElementById("toastMessage");
+
+            const setToast = (message, type) => {
+                toast.classList.remove(
+                    "text-bg-success",
+                    "text-bg-danger",
+                    "text-bg-warning"
+                );
+
+                toast.classList.add("show", `text-bg-${type}`);
+                toastMessage.textContent = message;
+
+                showToast("toastNotification");
+            };
+
+            const formData = new FormData(contactUsForm);
+
+            try {
+                if (window.location.pathname !== "/contact-us") {
+                    throw new Error("Invalid form submission page.");
+                }
+
+                const response = await fetch("/api/contact-us", {
+                    method: "POST",
+                    body: formData,
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw data;
+                }
+
+                setToast(
+                    data.message || "Your message has been successfully sent. We'll get back to you soon!",
+                    "success"
+                );
+
+                contactUsForm.reset();
+
+            } catch (error) {
+                console.error("Contact form error:", error);
+
+                setToast(
+                    `We encountered an issue sending your message: ${getErrorMessage(error)}`,
+                    "danger"
+                );
+            }
+        });
+    </script>
+
+    <!-- js script for lazy loading map -->
+    <script src="{{ url_for('static', path='js/map_loading_utils.js') }}"></script>
+
+{% endblock scripts %}

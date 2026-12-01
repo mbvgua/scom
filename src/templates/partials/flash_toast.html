@@ -1,0 +1,20 @@
+<!-- success/error toast notification -->
+<div
+  id="toastNotification"
+  class="toast fixed right-4 top-24 z-[1100] w-[min(92vw,22rem)] overflow-hidden rounded-2xl text-sm font-medium shadow-2xl"
+  role="alert"
+  aria-live="assertive"
+  aria-atomic="true"
+>
+  <div class="flex items-start gap-3 p-4">
+    <div id="toastMessage" class="toast-body flex-1 leading-relaxed"></div>
+    <button
+      type="button"
+      class="rounded-lg p-1 text-white/80 transition hover:bg-white/10 hover:text-white"
+      data-bs-dismiss="toast"
+      aria-label="Close"
+    >
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+</div>

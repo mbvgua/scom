@@ -1,48 +1,42 @@
+@use 'variables' as *;
+
 /*
  ***************************
- * ERROR.HTML PAGE
+ * ERROR PAGE
  ***************************
-*/
-// --- Error Page Custom SCSS ---
+ */
 
 .error-page-section {
-  min-height: 75vh;
-  padding-top: 80px;
-  /* Navbar height offset */
   position: relative;
+  background: linear-gradient(180deg, #020617 0%, #0f172a 55%, #f8fafc 100%);
 
-  /* The Transition Gradient: Starts #f8f9fa at the bottom (footer), fades to Pitch Black at the top (navbar) */
-  background: linear-gradient(to top, #f8f9fa 0%, #1b2745 30%, #0b1021 65%, #000000 100%);
-
-  /* Overrides to make your original text visible on the dark background */
-  .text-secondary {
-    color: #e2e8f0 !important;
-  }
-
-  /* --- Space Background Elements --- */
   .space-background {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     z-index: 0;
-    pointer-events: none;
-    /* Prevents emojis from blocking button clicks */
     overflow: hidden;
+    pointer-events: none;
   }
 
-  /* CSS Stars via Box-Shadow */
   .stars {
     width: 2px;
     height: 2px;
     background: transparent;
-    box-shadow:
-      10vw 20vh #fff, 25vw 15vh #fff, 40vw 35vh #fff, 60vw 10vh #fff,
-      80vw 25vh #fff, 90vw 15vh #fff, 15vw 50vh #fff, 35vw 60vh #fff,
-      55vw 45vh #fff, 75vw 55vh #fff, 85vw 40vh #fff, 50vw 20vh #fff;
     border-radius: 50%;
     opacity: 0.6;
+    box-shadow:
+      10vw 20vh #ffffff,
+      25vw 15vh #ffffff,
+      40vw 35vh #ffffff,
+      60vw 10vh #ffffff,
+      80vw 25vh #ffffff,
+      90vw 15vh #ffffff,
+      15vw 50vh #ffffff,
+      35vw 60vh #ffffff,
+      55vw 45vh #ffffff,
+      75vw 55vh #ffffff,
+      85vw 40vh #ffffff,
+      50vw 20vh #ffffff;
     animation: twinkle 4s infinite alternate;
   }
 
@@ -62,8 +56,7 @@
     top: 25%;
     left: 10%;
     font-size: 3rem;
-    opacity: 0.4;
-    /* Faded sun in the distance */
+    opacity: 0.35;
     filter: blur(2px);
   }
 
@@ -82,11 +75,15 @@
     bottom: 50%;
     right: 20%;
     font-size: 2.5rem;
-    /* slightly smaller than astronaut */
     animation: floatSpaceReverse 24s infinite linear;
   }
 
-  /* --- Keyframe Animations --- */
+  @media (max-width: 640px) {
+    .floating-entity {
+      display: none;
+    }
+  }
+
   @keyframes floatSpace {
     0% {
       transform: translate(0, 0) rotate(0deg);
@@ -97,7 +94,7 @@
     }
 
     50% {
-      transform: translate(30px, 0px) rotate(20deg);
+      transform: translate(30px, 0) rotate(20deg);
     }
 
     75% {
@@ -135,43 +132,5 @@
     100% {
       opacity: 0.9;
     }
-  }
-
-  /* --- Original Component Styles --- */
-  .error-card {
-    background: linear-gradient(rgba(30, 35, 45, 0.65), rgba(30, 35, 45, 0.65)), center/cover no-repeat;
-    border: 1px solid rgba(220, 53, 69, 0.15);
-    transition: transform 0.2s ease-in-out;
-
-    &:hover {
-      transform: translateY(-2px);
-    }
-  }
-
-  .btn-danger {
-    background-color: #dc3545;
-    border-color: #dc3545;
-
-    &:hover,
-    &:focus {
-      background-color: #bb2d3b;
-      border-color: #b02a37;
-    }
-  }
-
-  .btn-outline-danger {
-    color: #dc3545;
-    border-color: #dc3545;
-
-    &:hover,
-    &:focus {
-      background-color: #dc3545;
-      color: #ffffff;
-    }
-  }
-
-  .hover-underline:hover {
-    text-decoration: underline !important;
-    color: #dc3545 !important;
   }
 }
