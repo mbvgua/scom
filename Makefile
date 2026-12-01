@@ -1,18 +1,28 @@
-# dont confuse these commands for real files
-.PHONY: help install test dev prod
+# default target to run if none is passed in
+.DEFAULT_GOAL := help
 
-# default target when I run "make" without arguments
-.DEFAULT_GOAL: help
-PROJECT=SCOM Makefile
+# project name
+PROJECT := SCOM Makefile
+
+# Configurable tools (can be overridden from the command line).
+PYTHON  ?= python
+FASTAPI ?= fastapi
+COMPOSE ?= docker compose
+
+# Declare targets that do not represent actual files.
+.PHONY: help install style test dev prod \
+        docker-build docker-push docker-publish docker-run docker-logs \
+        docker-ps docker-down docker-clean
+
+
+# ============================================================================
+# Help
+# ============================================================================
 
 help: ## Show this help message
-	@command -v awk >/dev/null 2>&1 || { \
-		printf >&2 '%s\n' "awk not found. Install gawk: https://www.gnu.org/software/gawk/"; \
-		exit 1; \
-	}
 	@awk 'BEGIN { \
 			FS = ":.*##"; \
-			printf "$(PROJECT)\n"; \
+			printf "%s\n", "$(PROJECT)"; \
 			printf "\nUsage:\n  make \033[36m<target>\033[0m\n\n"; \
 		} \
 		/^##@/ { \
@@ -21,27 +31,70 @@ help: ## Show this help message
 			printf "\n\033[1m%s\033[0m\n", line; \
 			next; \
 		} \
-		/^[a-zA-Z0-9_%\/.$$()-]+:.*##/ { \
-			found = 1; \
+		/^[a-zA-Z0-9_.-]+:.*##/ { \
+			target = $$1; \
 			desc = $$2; \
 			gsub(/^[ \t]+|[ \t]+$$/, "", desc); \
-			printf "  \033[36m%-24s\033[0m %s\n", $$1, desc; \
+			printf "  \033[36m%-24s\033[0m %s\n", target, desc; \
+			found = 1; \
 		} \
-		END { if (!found) printf "  (no documented targets)\n"; }' \
-		$(MAKEFILE_LIST)
+		END { \
+			if (!found) printf "  (no documented targets)\n"; \
+		}' $(MAKEFILE_LIST)
+
+
+# ============================================================================
+##@ Setup and Dependencies
+# ============================================================================
 
 install: ## Install project dependencies from requirements.txt file
-	@echo "Installing project dependecies..."
-	pip install -r requirements.txt
+	$(PYTHON) -m pip install -r requirements.txt
 
-test: ## Run application test suite with pytest
-	@echo "Running project tests..."
-	pytest tests/ -v
 
-dev: ## Run local development server with live reload
-	@echo "Starting local development server..."
-	fastapi dev src/main.py
+# ============================================================================
+##@ Development
+# ============================================================================
 
-prod: ## Run production server
-	@echo "Starting production server..."
-	fastapi run src/main.py
+dev: ## Start the development server with live reloading
+	$(FASTAPI) dev src/main.py
+
+prod: ## Start the production-mode server
+	$(FASTAPI) run src/main.py
+
+style: ## Compile SCSS and watch for changes
+	$(PYTHON) -m scripts.styling --watch
+
+# ============================================================================
+##@ Quality Assurance
+# ============================================================================
+
+test: ## Run the application test suite
+	$(PYTHON) -m pytest tests/ -v
+
+# ============================================================================
+##@ Docker
+# ============================================================================
+
+docker-build: ## Build Docker images
+	$(COMPOSE) build
+
+docker-push: ## Push previously built images to their registries
+	$(COMPOSE) push
+
+docker-publish: ## Build and push images in one operation
+	$(COMPOSE) build --push
+
+docker-run: ## Build and start application containers
+	$(COMPOSE) up --build --detach
+
+docker-logs: ## Follow container logs (last 100 lines)
+	$(COMPOSE) logs --follow --tail=100
+
+docker-ps: ## List running containers
+	$(COMPOSE) ps
+
+docker-down: ## Stop and remove containers and networks
+	$(COMPOSE) down --remove-orphans
+
+docker-clean: ## Remove containers, networks and volumes (DELETES DATA!)
+	$(COMPOSE) down --volumes --remove-orphans

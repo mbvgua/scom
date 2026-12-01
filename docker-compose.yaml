@@ -1,0 +1,14 @@
+# this defines the compose file needed to setup the project
+services:
+  webapp:
+    image: mbvgua/scom
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: scom
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file: ".env"
+
+
