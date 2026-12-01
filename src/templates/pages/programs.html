@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if title %}{{ title }}{% endif %}
+{% endblock title %}
+
+{% block content %}
+    <!-- START MINI HEADER SECTION -->
+    <header class="page-header" style="background-image: url('{{ url_for('static', path='images/image-1.webp') }}')">
+      <div class="mx-auto max-w-4xl text-center">
+        <p class="text-xs font-bold uppercase tracking-[0.3em] text-white/70">What we do</p>
+        <h1 class="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">Our Programs</h1>
+      </div>
+    </header>
+    <!-- END MINI HEADER SECTION -->
+
+    <!-- programs desc -->
+    <section class="bg-white py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p class="text-base leading-relaxed text-stone-600 sm:text-lg">
+              We provide holistic, faith-centered programs designed to support the physical, educational,
+              social, and spiritual development of children living with disabilities.
+              Many of our children come from low-income families and informal settlements
+              facing extreme economic strain, which often compromises their healthcare,
+              nourishment, and learning opportunities.
+            </p>
+            <p class="mt-5 text-base leading-relaxed text-stone-600 sm:text-lg">
+              Through our full-boarding facility,
+              specialized care staff, therapy professionals, and feeding initiatives, SCOM
+              delivers individualized support tailored to each child's unique developmental needs,
+              fostering dignity, mobility, and long-term independence.
+            </p>
+          </div>
+          <div class="overflow-hidden rounded-3xl shadow-soft">
+            <img
+              src="{{ url_for('static', path='images/image-6.webp') }}"
+              class="h-full w-full object-cover"
+              alt="Program Overview Placeholder"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- programs section -->
+    <section class="bg-stone-50 py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="mt-3 text-3xl font-extrabold text-stone-900 sm:text-4xl">How we serve</h2>
+          <p class="mt-3 text-base leading-relaxed text-stone-600">
+            Six connected programs that support the whole child.
+          </p>
+        </div>
+
+        {% set program_icons = [
+          'bi-mortarboard-fill',
+          'bi-heart-pulse-fill',
+          'bi-basket-fill',
+          'bi-tools',
+          'bi-house-heart-fill',
+          'bi-book-fill'
+        ] %}
+        {% set program_colors = [
+          'bg-brand-50 text-brand-600',
+          'bg-sky-50 text-sky-600',
+          'bg-amber-50 text-amber-600',
+          'bg-violet-50 text-violet-600',
+          'bg-leaf-50 text-leaf-600',
+          'bg-rose-50 text-rose-600'
+        ] %}
+
+        <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {% for item in programs %}
+            <article class="program-card group rounded-2xl border border-stone-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+              <div class="flex items-center justify-between gap-4">
+                <div class="icon-box flex h-12 w-12 items-center justify-center rounded-xl text-xl {{ program_colors[loop.index0 % (program_colors | length)] }}">
+                  <i class="bi {{ program_icons[loop.index0 % (program_icons | length)] }}"></i>
+                </div>
+                <span class="icon-number text-lg font-bold uppercase tracking-widest text-stone-200">
+                  {{ '%02d' % loop.index }}
+                </span>
+              </div>
+              <h3 class="mt-5 text-lg font-semibold text-stone-900">{{ item.title }}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-stone-600">{{ item.description }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+{% endblock content %}
+
+{% block scripts %}
+
+{% endblock scripts %}

@@ -112,7 +112,7 @@ async def general_http_exception_handler(
 
     return templates.TemplateResponse(
         request,
-        "error.html",
+        "errors/error.html",
         {
             "title": f"Error {exception.status_code}",
             "error_code": exception.status_code,
@@ -135,7 +135,7 @@ async def custom_500_handler(request: Request, exception: Exception):
 
     return templates.TemplateResponse(
         request,
-        "error.html",
+        "errors/error.html",
         {
             "title": "Error 500",
             "error_code": status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -162,7 +162,7 @@ async def validation_exception_handler(
 
     return templates.TemplateResponse(
         request,
-        "error.html",
+        "errors/error.html",
         {
             "title": f"Error {status.HTTP_422_UNPROCESSABLE_CONTENT}",
             "error_code": status.HTTP_422_UNPROCESSABLE_CONTENT,

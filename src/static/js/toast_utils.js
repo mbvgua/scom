@@ -1,10 +1,21 @@
 // Error message extraction from API responses
 export function getErrorMessage(error) {
-  if (typeof error.detail === "string") {
-    return error.detail;
-  } else if (Array.isArray(error.detail)) {
-    return error.detail.map((err) => err.msg).join(". ");
+  const detail =
+    error?.response?.data?.detail ?? error?.data?.detail ?? error?.detail;
+
+  if (typeof detail === "string") {
+    return detail;
   }
+
+  if (Array.isArray(detail)) {
+    return detail
+      .map((err) => {
+        if (typeof err === "string") return err;
+        return err?.msg ?? "Invalid input";
+      })
+      .join(". ");
+  }
+
   return "An error occurred. Please try again.";
 }
 

@@ -34,7 +34,7 @@ def home(request: Request):
 
     return templates.TemplateResponse(
         request,
-        "home.html",
+        "pages/home.html",
         {
             "title": title,
             "carousel_items": CAROUSEL_ITEMS,
@@ -53,7 +53,7 @@ def about_us(request: Request):
     title: str = "About Us"
     return templates.TemplateResponse(
         request,
-        "about_us.html",
+        "pages/about_us.html",
         {"title": title, "timeline": TIMELINE, "team": TEAM},
         status.HTTP_200_OK,
     )
@@ -67,7 +67,7 @@ def programs(request: Request):
     title: str = "Programs"
     return templates.TemplateResponse(
         request,
-        "programs.html",
+        "pages/programs.html",
         {"title": title, "programs": PROGRAMS},
         status.HTTP_200_OK,
     )
@@ -81,7 +81,7 @@ def get_involved(request: Request):
     title: str = "Get Involved"
     return templates.TemplateResponse(
         request,
-        "get_involved.html",
+        "pages/get_involved.html",
         {
             "title": title,
             "volunteering_faqs": VOLUNTEERING_FAQS,
@@ -99,7 +99,10 @@ def contact_us(request: Request):
     """
     title: str = "Contact Us"
     return templates.TemplateResponse(
-        request, "contact_us.html", {"title": title}, status.HTTP_200_OK
+        request,
+        "pages/contact_us.html",
+        {"title": title},
+        status.HTTP_200_OK,
     )
 
 
@@ -110,9 +113,11 @@ def donate(request: Request):
     """
     title: str = "Donate"
     return templates.TemplateResponse(
-        request, "donate.html", {"title": title}, status.HTTP_200_OK
+        request,
+        "pages/donate.html",
+        {"title": title},
+        status.HTTP_200_OK,
     )
-    # return RedirectResponse (url="/", status=status.HTTP_302_FOUND)
 
 
 @router.get("/blog-list")
@@ -133,13 +138,16 @@ def blog_list(
 
         return templates.TemplateResponse(
             request,
-            "blog_list.html",
+            "pages/blog_list.html",
             {"title": title, "blogs": blogs, "current_category": category},
             status.HTTP_200_OK,
         )
 
     return templates.TemplateResponse(
-        request, "blog_list.html", {"title": title, "blogs": blogs}, status.HTTP_200_OK
+        request,
+        "pages/blog_list.html",
+        {"title": title, "blogs": blogs},
+        status.HTTP_200_OK,
     )
 
 
@@ -161,7 +169,7 @@ def blog_post(request: Request, slug: str):
 
     return templates.TemplateResponse(
         request,
-        "blog_post.html",
+        "pages/blog_post.html",
         {"title": title, "blog": blog, "reading_time": reading_time},
         status.HTTP_200_OK,
     )
@@ -175,5 +183,8 @@ def privacy_policy(request: Request):
     title: str = "Privacy Policy"
 
     return templates.TemplateResponse(
-        request, "privacy_policy.html", {"title": title}, status.HTTP_200_OK
+        request,
+        "pages/privacy_policy.html",
+        {"title": title},
+        status.HTTP_200_OK,
     )

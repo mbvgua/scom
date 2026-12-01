@@ -1,0 +1,84 @@
+{#
+    Sections for the get involved page. Call with the "involvement_section" macro, like so:
+        {{ involvement_section(
+            'volunteering',
+            'Volunteering',
+            'Offer your time, professional skills, or compassionate presence to directly support our teachers, therapists, and
+            caregiving staff in nurturing children with disabilities.',
+            'images/image-8.webp',
+            'volunteering Program Placeholder',
+            volunteering_faqs,
+            'volunteeringFaqAccordion',
+            tinted=true,
+            image_left=false
+        ) }}
+
+    NOTE:
+    - while importing this macro, you need to import it with "context" as it has "url_for" links
+#}
+
+{% macro involvement_section(section_id, title, description, image_path, image_alt, faqs, accordion_id, tinted=false, image_left=false) %}
+<section id="{{ section_id }}" class="py-16 sm:py-24 {{ 'bg-stone-50' if tinted else 'bg-white' }}">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <!-- text side -->
+            <div class="{{ 'lg:order-2' if image_left else '' }}">
+                <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">{{ title }}</h2>
+                <p class="mt-4 text-base leading-relaxed text-stone-600 sm:text-lg">{{ description }}</p>
+
+                <h3 class="mt-8 text-base font-semibold uppercase text-stone-700">
+                    Frequently Asked Questions
+                </h3>
+
+                <div id="{{ accordion_id }}" class="mt-8 space-y-4">
+                    {% for faq in faqs %}
+                        <div class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-md">
+
+                            <h4 id="{{ accordion_id }}-heading-{{ faq.id }}" class="m-0">
+                                <button
+                                    class="group flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-lg font-semibold text-[#2f75bf] transition-colors duration-200 hover:bg-slate-50 aria-expanded:bg-[#e3f1f5] aria-expanded:hover:bg-[#e3f1f5]"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#{{ accordion_id }}-{{ faq.id }}"
+                                    aria-expanded="{{ 'true' if loop.first else 'false' }}"
+                                    aria-controls="{{ accordion_id }}-{{ faq.id }}"
+                                >
+                                    <span>{{ faq.question }}</span>
+
+                                    <i class="bi bi-chevron-down shrink-0 text-lg text-slate-800 transition-transform duration-300 group-aria-expanded:rotate-180 group-aria-expanded:text-[#2f75bf]"
+                                    aria-hidden="true"></i>
+                                </button>
+                            </h4>
+
+                            <div
+                                id="{{ accordion_id }}-{{ faq.id }}"
+                                class="collapse {% if loop.first %}show{% endif %}"
+                                aria-labelledby="{{ accordion_id }}-heading-{{ faq.id }}"
+                                data-bs-parent="#{{ accordion_id }}"
+                            >
+                                <div class="px-5 pb-5 pt-4 text-base leading-[1.6] text-slate-500">
+                                    {{ faq.answer }}
+                                </div>
+                            </div>
+
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <a href="{{ url_for('get_involved') }}#get-involved-form-section"
+                    class="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-600/20 transition hover:-translate-y-0.5 hover:bg-brand-700">
+                    Learn More <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- image side -->
+            <div class="{{ 'lg:order-1' if image_left else '' }}">
+                <div class="overflow-hidden rounded-3xl shadow-soft">
+                    <img src="{{ url_for('static', path=image_path) }}" class="h-full w-full object-cover"
+                        alt="{{ image_alt }}">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endmacro %}

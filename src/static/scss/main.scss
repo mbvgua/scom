@@ -1,14 +1,16 @@
-@import 'variables';
-@import 'components';
+// Entry point for the custom CSS layer that sits beside Tailwind.
+// Run `python -m scripts.styling` to rebuild src/static/css/main.css.
 
-@import 'navbar';
-@import 'footer';
+@use 'components';
+@use 'navbar';
+@use 'footer';
 
-@import 'about-us';
-@import 'blog';
-@import 'contact-us';
-@import 'error';
-@import 'get-involved';
-@import 'home';
-@import 'privacy';
-@import 'donate';
+@use 'about-us';
+@use 'programs';
+@use 'blog';
+@use 'contact-us';
+@use 'donate';
+@use 'error';
+@use 'get-involved';
+@use 'home';
+@use 'privacy';

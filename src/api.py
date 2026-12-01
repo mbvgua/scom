@@ -54,7 +54,7 @@ def contact_us_form(
         return JSONResponse(
             content={
                 "status": "success",
-                "message": "Message sent successfully!",
+                "detail": "Message sent successfully!",
             },
             status_code=status.HTTP_200_OK,
         )
@@ -66,7 +66,7 @@ def contact_us_form(
         return JSONResponse(
             content={
                 "status": "error",
-                "message": f"An error occurred: {e}. Please try again.",
+                "detail": f"An error occurred: {e}. Please try again.",
             },
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         )
@@ -105,7 +105,7 @@ def get_involved_form(
         return JSONResponse(
             content={
                 "status": "success",
-                "message": "Message sent successfully!",
+                "detail": "Message sent successfully!",
             },
             status_code=status.HTTP_200_OK,
         )
@@ -117,7 +117,7 @@ def get_involved_form(
         return JSONResponse(
             content={
                 "status": "error",
-                "message": f"An error occurred: {e}. Please try again.",
+                "detail": f"An error occurred: {e}. Please try again.",
             },
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         )

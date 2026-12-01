@@ -1,9 +1,22 @@
+// Shared tokens for the small custom layer that sits beside Tailwind.
+// Tailwind handles the layout, colour and type utilities used in templates;
+// these values support the few pieces that need real CSS.
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand+SC&display=swap');
 
-// --- Variables ---
-$font-playful: 'Patrick Hand SC', cursive, sans-serif;
-$font-text: 'Fredoka', sans-serif;
-$font-code: 'JetBrains Mono', monospace;
+$font-sans: 'Fredoka', cursive, system-ui, sans-serif;
+$font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+$brand: #e11d48;
+$brand-dark: #be123c;
+$ink: #1c1917;
+$muted: #57534e;
+$line: #e7e5e4;
+$leaf: #065f46;
+
+$lh-heading: 1.2;
+$lh-body: 1.65;
+
+
 
 // --- Typography scale ---
 // Every font size in the project should come from this list so headings,
