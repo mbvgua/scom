@@ -22,11 +22,13 @@ def format_markdown_to_html(text: str):
     )
 
     # NOTE: since im parsing things, everything is rendered as plain html tags
-    # with no additional bootstrap styling. this fixes that for the tables. the
-    # other minor details are resolved in the .css styling
+    # with no additional styling. this wraps tables in a scrollable container
+    # and gives them the Tailwind classes used by the rest of the site. the
+    # finer typography details are resolved in the .blog-content styles.
     html_content = html_content.replace(
         "<table>",
-        '<div class="table-responsive"><table class="table table-striped table-hover table-custom-header table-bordered">',
+        '<div class="my-6 overflow-x-auto rounded-xl border border-stone-200">'
+        '<table class="w-full border-collapse text-left text-sm">',
     ).replace(
         "</table>",
         "</table></div>",

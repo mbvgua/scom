@@ -1,0 +1,41 @@
+# general
+.git/
+.github/
+README.md
+Makefile
+
+# python bytecode caches
+**/__pycache__/
+**/*.py[cod]
+
+# my secrets
+.env
+.env.*
+!.env.example
+!.env-example
+
+# ignore my virtual environment
+.venv/
+venv/
+env/
+
+# test and coverage artefacts
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# ignore all the logs
+*.log
+logs/**/*.log
+logs/**/*.json
+
+# terraform
+infra/
+infra/terraform.tfvars
+infra/*.tfstate
+infra/*.tfstate.*
+infra/.terraform/
+infra/.terraform.lock.hcl
+crash.log

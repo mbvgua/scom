@@ -6,5 +6,6 @@
   - [x] for forms & emails communication
   - [x] for fetching and rendering blog posts as an SSG
   - [x] review pages styling & content
+- [x] containerize the app
 - [ ] launch on custom domain(porkbun/cloudflare)
 - [ ] handover and maintenance

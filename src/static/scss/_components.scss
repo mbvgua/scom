@@ -1,150 +1,175 @@
+@use 'variables' as *;
+
 /*
  ***************************
- * GENERAL CONTENT SECTION
+ * BASE + SHARED COMPONENTS
  ***************************
-*/
+ *
+ * Tailwind owns the visual language. This file only covers:
+ *  - typography defaults
+ *  - the Bootstrap-JS component states (we keep Bootstrap JS, not its CSS)
+ *  - small shared behaviours such as anchor offsets and the page header
+ */
+
 html {
-  font-size: 100%; // keep the browser's base size so rem values stay predictable
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: $font-text;
-  font-size: $fs-base;
+  font-family: $font-sans;
   line-height: $lh-body;
+  text-rendering: optimizeLegibility;
 }
 
-// One heading scale for the whole site. Bootstrap's defaults are overridden
-// here so every page uses the same sizes and line-height.
+
 h1,
 h2,
 h3,
 h4,
 h5,
-h6,
-.h1,
-.h2,
-.h3,
-.h4,
-.h5,
-.h6 {
-  font-family: $font-text;
+h6 {
+  font-family: 'Fredoka', sans-serif;
   line-height: $lh-heading;
 }
 
-h1,
-.h1 {
-  font-size: clamp(2rem, calc(2.5vw + 1rem), 2.5rem);
+
+// Keep in-page anchor targets clear of the fixed navbar.
+[id] {
+  scroll-margin-top: 6rem;
 }
 
-h2,
-.h2 {
-  font-size: clamp(1.6rem, calc(2vw + 1rem), 2rem);
+/*
+ * Bootstrap JS still drives the carousel, collapse, dropdown, toast and
+ * modal components. Bootstrap's CSS is gone, so these are the minimum
+ * display rules the JavaScript relies on.
+ */
+// Tailwind ships a `.collapse` utility (visibility: collapse) that collides
+// with Bootstrap's collapse class. Keep the Bootstrap component visible.
+.collapse,
+.collapsing {
+  visibility: visible !important;
 }
 
-h3,
-.h3 {
-  font-size: $fs-2xl;
+.collapse:not(.show) {
+  display: none;
 }
 
-h4,
-.h4 {
-  font-size: $fs-xl;
+.collapsing {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.3s ease;
 }
 
-h5,
-.h5 {
-  font-size: $fs-lg;
+.dropdown-menu {
+  display: none;
 }
 
-h6,
-.h6 {
-  font-size: $fs-base;
+.dropdown-menu.show {
+  display: block;
 }
 
-// Bootstrap's display-* classes start at 5rem, which is far too large for
-// this layout. Keep the hierarchy, but on a restrained fluid scale.
-.display-1 {
-  font-size: clamp(2.5rem, calc(4vw + 1rem), 3.5rem);
-  line-height: $lh-tight;
+.modal {
+  display: none;
 }
 
-.display-2 {
-  font-size: clamp(2.25rem, calc(3.5vw + 1rem), 3rem);
-  line-height: $lh-tight;
+.modal.show {
+  display: block;
 }
 
-.display-3 {
-  font-size: clamp(2rem, calc(3vw + 1rem), 2.75rem);
-  line-height: $lh-tight;
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1040;
+  background-color: rgba(12, 10, 9, 0.6);
 }
 
-.display-4 {
-  font-size: clamp(1.75rem, calc(2.5vw + 1rem), 2.25rem);
-  line-height: $lh-heading;
+.modal-backdrop.show {
+  opacity: 1;
 }
 
-.display-5 {
-  font-size: clamp(1.6rem, calc(2vw + 1rem), 2rem);
-  line-height: $lh-heading;
+.toast:not(.show) {
+  display: none;
 }
 
-.display-6 {
-  font-size: clamp(1.5rem, calc(1.5vw + 1rem), 1.75rem);
-  line-height: $lh-heading;
+.toast.show {
+  display: block;
 }
 
-.lead {
-  font-size: $fs-lg;
-  font-weight: 400;
-  line-height: $lh-body;
+// Classes toggled by the existing form scripts.
+.toast.text-bg-success {
+  background-color: #059669;
+  color: #ffffff;
 }
 
-small,
-.small {
-  font-size: $fs-sm;
+.toast.text-bg-danger {
+  background-color: #dc2626;
+  color: #ffffff;
 }
 
-
-// wrap all my images nicely
-.img-wrapper {
-  position: relative;
-  max-height: 800px; // Adjust this value to make it as tall as you like (e.g., 500px, 600px)
-
-  img {
-    height: 100%;
-    object-fit: cover; // Ensures the image crops nicely instead of stretching
-    min-height: 350px;
-    transition: transform 0.3s ease;
-  }
-
-  &:hover img {
-    transform: scale(1.02); // Subtle hover zoom effect
-  }
-
+.toast.text-bg-warning {
+  background-color: #d97706;
+  color: #ffffff;
 }
 
-/* selecting backlinks. mostly from the footnotes and such */
-*:target {
-  padding-left: 0.75rem;
-  scroll-margin-top: 5rem;
+// Accordion chevron. Bootstrap updates aria-expanded on the button.
+.accordion-chevron {
+  transition: transform 0.25s ease;
 }
 
-// --- Subpage Banner Header (Like "Our Programs") ---
+[aria-expanded='true'] .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+/*
+ * Inner-page hero. Each template sets its own background image inline; the
+ * pseudo-element provides the dark overlay that keeps white text readable.
+ */
 .page-header {
-  height: 60vh; // Keeps it high enough for impact while allowing content below to show
-  min-height: 380px;
-  width: 100%;
   position: relative;
-  color: $white;
-  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48vh;
+  padding: 8rem 1rem 4rem;
+  background-color: $ink;
+  background-image: linear-gradient(135deg, #1c1917 0%, #44403c 100%);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 
-  // Background Image + Overlay matching your screenshot layout
-  // Uses --bg-image if provided in HTML, otherwise defaults to slide4.jpg
-  background: linear-gradient(rgba(30, 35, 45, 0.65), rgba(30, 35, 45, 0.65)),
-    var(--bg-image, url('/static/images/image-1.webp')) center/cover no-repeat;
-
-  .hero-content {
-    z-index: 2;
-    margin-top: 40px; // Gives visual offset due to fixed navbar
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(180deg,
+        rgba(12, 10, 9, 0.78) 0%,
+        rgba(12, 10, 9, 0.45) 100%);
   }
+
+  >* {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 640px) {
+    min-height: 42vh;
+    padding-top: 7rem;
+  }
+}
+
+// Blog post heroes use the featured image, which may itself contain text, so
+// the overlay needs to be stronger to keep the article title readable.
+.page-header--post::before {
+  background: linear-gradient(180deg,
+      rgba(12, 10, 9, 0.82) 0%,
+      rgba(12, 10, 9, 0.64) 100%);
+}
+
+// Native form controls should inherit the page font.
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
 }

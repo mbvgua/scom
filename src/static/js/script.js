@@ -1,16 +1,17 @@
 document.addEventListener("DOMContentLoaded", function () {
   const navbar = document.getElementById("mainNav");
 
-  // Listen for scroll events on the window
-  window.addEventListener("scroll", function () {
-    if (window.scrollY > 50) {
-      // User scrolled down -> add solid background & shrink
-      navbar.classList.add("scrolled");
-    } else {
-      // User is at the top -> make transparent again
-      navbar.classList.remove("scrolled");
-    }
-  });
+  function updateNavbar() {
+    if (!navbar) return;
+    // Scrolled down -> solid background & shrink; at the top -> transparent
+    navbar.classList.toggle("scrolled", window.scrollY > 50);
+  }
+
+  // Apply the right state on load too, e.g. after a refresh or hash navigation
+  updateNavbar();
+  window.addEventListener("scroll", updateNavbar, { passive: true });
+  window.addEventListener("load", updateNavbar);
+  window.addEventListener("pageshow", updateNavbar);
 
   // year for the footer.updates automatically!
   const yearSpan = document.getElementById("current-year");
